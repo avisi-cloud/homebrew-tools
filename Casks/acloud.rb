@@ -6,25 +6,25 @@ cask "acloud" do
     end
   end
 
-  version "0.40.0"
+  version "0.41.0"
 
   on_macos do
     on_arm do
-      sha256 "d693b97397b222a4786213f1a324f22d5b0713a1d8a83acb63eefbafea0f0778"
+      sha256 "6aab02a0e8f56bc683fa205c8fe85795deb9ffd7aaba6887d383ff85341a9ae8"
       url "https://avisi-cloud-brew-tap-public.s3.eu-west-1.amazonaws.com/releases/acloud/#{version}/acloud_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "906af31e167fd498f15e7c74660730df6cb6ebd17523bcc512ad05d96ccae2cf"
+      sha256 "f2524dfb40fb784249e6fd3b2bcf0c2c60014b3ea77fd6ba303f1476b81d852f"
       url "https://avisi-cloud-brew-tap-public.s3.eu-west-1.amazonaws.com/releases/acloud/#{version}/acloud_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "37a45b73f164a149eadf03d5d1a82db9afad15f2ca3de8ee90038e650cdd8c4a"
+      sha256 "a83964a708eca5faab0bc4ad087af5619a77e8fec41ade401632244a70f61662"
       url "https://avisi-cloud-brew-tap-public.s3.eu-west-1.amazonaws.com/releases/acloud/#{version}/acloud_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "d9b17c14654744dd5ca60bb82c0bd2533cc8034e8c2a12dbc5a712642e3b1a15"
+      sha256 "11fd3be6d9b7d3e972c906ae170d136460a3202fa5160cfb65ce6c9477461069"
       url "https://avisi-cloud-brew-tap-public.s3.eu-west-1.amazonaws.com/releases/acloud/#{version}/acloud_#{version}_linux_amd64.tar.gz"
     end
   end
@@ -36,6 +36,9 @@ cask "acloud" do
   livecheck do
     skip "Auto-generated on release."
   end
+  conflicts_with cask: [
+      "acloud-beta",
+    ]
 
   binary "acloud"
   bash_completion "completions/acloud.bash"
