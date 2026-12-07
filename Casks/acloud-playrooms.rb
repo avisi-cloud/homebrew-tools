@@ -1,14 +1,14 @@
 cask "acloud-playrooms" do
-  version "0.31.0"
-  sha256 "77f76a614cccc93d5ba8941206056c42da8f9a638ec9ecaa11786bc0191f2054"
+  version "0.31.1"
+  sha256 "e018e3804ea58a22fc4f1726234483cd76afef3416ffeb65efebdfca66c8d6fb"
 
   url "https://github.com/avisi-cloud/acloud-playrooms/releases/download/v#{version}/acloud-playrooms_#{version}_darwin_universal.zip"
   name "Acloud Playrooms"
   desc "Desktop interface for Acloud AI development environments"
   homepage "https://github.com/avisi-cloud/acloud-playrooms"
 
+  # No acloud dependency: Homebrew cannot depend on acloud or acloud-beta, and they conflict.
   depends_on macos: :monterey
-  depends_on cask: "avisi-cloud/tools/acloud"
 
   app "Acloud Playrooms.app"
 
@@ -22,7 +22,9 @@ cask "acloud-playrooms" do
     This app is in alpha: things may change or break between versions.
     Report problems or ideas at https://github.com/avisi-cloud/acloud-playrooms/issues
 
-    Requires an Acloud account. Homebrew installed the acloud CLI with this app.
-    Sign in with: acloud auth login
+    Requires the acloud CLI (acloud or acloud-beta) and an Acloud account.
+    No acloud yet? Install it and sign in with:
+      brew install --cask avisi-cloud/tools/acloud
+      acloud auth login
   EOS
 end
