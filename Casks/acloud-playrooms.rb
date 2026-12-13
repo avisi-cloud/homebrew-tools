@@ -1,6 +1,6 @@
 cask "acloud-playrooms" do
-  version "0.31.1"
-  sha256 "e018e3804ea58a22fc4f1726234483cd76afef3416ffeb65efebdfca66c8d6fb"
+  version "0.32.0"
+  sha256 "9cb1b7937ba2003158dfba3a3dc34b8b149da4c684ecdf36f8b2ae61f7aa88f1"
 
   url "https://github.com/avisi-cloud/acloud-playrooms/releases/download/v#{version}/acloud-playrooms_#{version}_darwin_universal.zip"
   name "Acloud Playrooms"
